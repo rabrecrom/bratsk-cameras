@@ -26,259 +26,56 @@
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         html, body {
-            margin: 0;
-            padding: 0;
-            background: var(--bg);
-            color: var(--txt);
-            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
-            overscroll-behavior-y: contain;
+            margin: 0; padding: 0; background: var(--bg); color: var(--txt);
+            font-family: 'Manrope', system-ui, sans-serif; line-height: 1.5;
+            -webkit-font-smoothing: antialiased; overscroll-behavior-y: contain;
         }
 
-        header {
-            padding: calc(24px + var(--safe-top)) 16px 16px;
-            max-width: 1400px;
-            margin: 0 auto;
-            text-align: center;
+        header { padding: calc(24px + var(--safe-top)) 16px 16px; max-width: 1400px; margin: 0 auto; text-align: center; }
+        h1 { font-size: clamp(1.5rem, 6vw, 2.5rem); margin: 0 0 8px; font-weight: 700; letter-spacing: -0.02em; }
+        .sub { color: var(--muted); margin: 0 auto; max-width: 500px; font-size: 0.95rem; }
+
+        .toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 20px auto; max-width: 1400px; padding: 0 16px; }
+        .toolbar input {
+            padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
+            background: #111; color: var(--txt); font: inherit; font-size: 16px; outline: none; min-height: 48px;
+            width: 100%; max-width: 400px;
         }
+        .toolbar input:focus { border-color: var(--accent); }
 
-        h1 {
-            font-size: clamp(1.5rem, 6vw, 2.5rem);
-            margin: 0 0 8px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        .sub {
-            color: var(--muted);
-            margin: 0 auto;
-            max-width: 500px;
-            font-size: 0.95rem;
-        }
-
-        .toolbar {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin: 20px auto;
-            max-width: 1400px;
-            padding: 0 16px;
-        }
-
-        .toolbar input,
-        .toolbar select {
-            padding: 14px 16px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: #111;
-            color: var(--txt);
-            font: inherit;
-            font-size: 16px;
-            outline: none;
-            transition: border-color 0.2s;
-            min-height: 48px;
-        }
-
-        .toolbar input:focus,
-        .toolbar select:focus { border-color: var(--accent); }
-
-        .toolbar input { flex: 1 1 100%; max-width: 100%; }
-        .toolbar select { flex: 1 1 100%; max-width: 100%; }
-
-        @media (min-width: 641px) {
-            .toolbar input { flex: 1 1 300px; max-width: 400px; }
-            .toolbar select { flex: 0 0 auto; max-width: none; }
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-            padding: 0 16px calc(40px + var(--safe-bottom));
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
+        .grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 0 16px calc(40px + var(--safe-bottom)); max-width: 1400px; margin: 0 auto; }
         @media (min-width: 641px) {
             .grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; padding: 0 20px 60px; }
         }
 
-        .card {
-            background: var(--card);
-            border-radius: 16px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--border);
-        }
+        .card { background: var(--card); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--border); }
+        
+        /* Пропорции 16:9 с обрезкой */
+        .card-img-wrap { width: 100%; aspect-ratio: 16 / 9; background: #222; overflow: hidden; }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+        .card:hover .card-img-wrap img { transform: scale(1.03); }
 
-        /* ИСПРАВЛЕНО: убрал жесткое 16/9, теперь картинка показывается целиком */
-        .card-img-wrap {
-            position: relative;
-            width: 100%;
-            background: #222;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+        .card .body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .card h3 { font-size: 1rem; margin: 0; font-weight: 600; line-height: 1.3; }
 
-        .card-img-wrap img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: contain; 
-        }
-
-        .card .body {
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            flex: 1;
-        }
-
-        .card h3 {
-            font-size: 1rem;
-            margin: 0;
-            font-weight: 600;
-            line-height: 1.3;
-        }
-
-        .badge {
-            display: inline-block;
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: #1f3a2a;
-            color: #7ce38b;
-            font-weight: 500;
-            width: fit-content;
-        }
-
-        .badge.no { background: #3a2a1f; color: #e3b07c; }
-
-        .card .actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 4px;
-        }
-
-        .btn {
-            padding: 14px 16px;
-            border-radius: 12px;
-            border: none;
-            background: var(--accent);
-            color: #fff;
-            font: inherit;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            text-align: center;
-            flex: 1;
-            min-height: 48px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.15s;
-        }
-
+        .card .actions { display: flex; gap: 8px; margin-top: auto; }
+        .btn { padding: 14px 16px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; text-align: center; flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
         .btn:active { background: #1a6bd4; transform: scale(0.98); }
 
-        #player-overlay {
-            position: fixed;
-            inset: 0;
-            background: #000;
-            display: none;
-            z-index: 2000;
-            flex-direction: column;
-            padding-top: var(--safe-top);
-            padding-bottom: var(--safe-bottom);
-        }
-
+        #player-overlay { position: fixed; inset: 0; background: #000; display: none; z-index: 2000; flex-direction: column; padding-top: var(--safe-top); padding-bottom: var(--safe-bottom); }
         #player-overlay.open { display: flex; }
-
-        #player-overlay .player-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 16px;
-            background: #111;
-            border-bottom: 1px solid var(--border);
-            flex-shrink: 0;
-        }
-
-        #player-overlay .player-title {
-            font-weight: 600;
-            font-size: 1rem;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            flex: 1;
-            margin-right: 12px;
-        }
-
-        #player-overlay .close-btn {
-            background: #2a2a2a;
-            border: none;
-            color: #fff;
-            font-size: 1.5rem;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            line-height: 1;
-        }
-
+        #player-overlay .player-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #111; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+        #player-overlay .player-title { font-weight: 600; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; margin-right: 12px; }
+        #player-overlay .close-btn { background: #2a2a2a; border: none; color: #fff; font-size: 1.5rem; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1; }
         #player-overlay .close-btn:active { background: #3a3a3a; }
-
-        #player-overlay .player-body {
-            flex: 1;
-            position: relative;
-            background: #000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        #player-overlay iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            background: #000;
-        }
-
-        #player-overlay .fallback {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            text-align: center;
-            color: var(--muted);
-            gap: 16px;
-        }
-
+        #player-overlay .player-body { flex: 1; position: relative; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        #player-overlay iframe { width: 100%; height: 100%; border: 0; background: #000; }
+        #player-overlay .fallback { display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; color: var(--muted); gap: 16px; }
         #player-overlay .fallback.visible { display: flex; }
+        #player-overlay .fallback p { margin: 0; font-size: 1rem; }
 
-        footer {
-            padding: 24px 16px calc(24px + var(--safe-bottom));
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.8rem;
-            border-top: 1px solid var(--border);
-        }
-
+        footer { padding: 24px 16px calc(24px + var(--safe-bottom)); text-align: center; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
         footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
-
         body.no-scroll { overflow: hidden; }
     </style>
 </head>
@@ -286,21 +83,16 @@
 
 <header>
     <h1>Камеры Братска</h1>
-    <p class="sub">14 городских камер. Нажмите «Смотреть» — откроется на весь экран.</p>
+    <p class="sub">14 городских камер. Нажмите «Смотреть», чтобы открыть трансляцию.</p>
 </header>
 
 <div class="toolbar">
     <input id="search" type="search" placeholder="Поиск по названию…" aria-label="Поиск камер" inputmode="search">
-    <select id="filter" aria-label="Фильтр по типу камер">
-        <option value="all">Все камеры (14)</option>
-        <option value="embed">Встроенные</option>
-        <option value="external">Внешние</option>
-    </select>
 </div>
 
 <main id="grid" class="grid" aria-live="polite"></main>
 
-<div id="player-overlay" role="dialog" aria-modal="true" aria-label="Просмотр камеры">
+<div id="player-overlay" role="dialog" aria-modal="true">
     <div class="player-header">
         <div class="player-title" id="player-title">Камера</div>
         <button class="close-btn" id="close-player" aria-label="Закрыть">×</button>
@@ -315,7 +107,7 @@
 </div>
 
 <footer>
-    <p>© Братск, 2026 · Камеры принадлежат их владельцам</p>
+    <p>© Братск</p>
 </footer>
 
 <script>
@@ -345,18 +137,14 @@
     const fallbackLink = document.getElementById('fallback-link');
     const closeBtn = document.getElementById('close-player');
     const searchInput = document.getElementById('search');
-    const filterSelect = document.getElementById('filter');
 
     let loadTimeout = null;
 
     function render() {
         const query = searchInput.value.trim().toLowerCase();
-        const filter = filterSelect.value;
 
         const filtered = cameras.filter(cam => {
-            const matchesQuery = cam.name.toLowerCase().includes(query);
-            const matchesFilter = filter === 'all' || (filter === 'embed' ? cam.embed : !cam.embed);
-            return matchesQuery && matchesFilter;
+            return cam.name.toLowerCase().includes(query);
         });
 
         grid.innerHTML = '';
@@ -369,14 +157,11 @@
         filtered.forEach(cam => {
             const card = document.createElement('article');
             card.className = 'card';
-            
-            // ТЕПЕРЬ ПРОСТО IMG БЕЗ <picture> И БЕЗ .JPG FALLBACK
             card.innerHTML = `
                 <div class="card-img-wrap">
-                    <img src="${cam.img}" alt="Камера ${cam.name}" loading="lazy" onerror="this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'%3E%3Crect width=\'100%\' height=\'100%\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'%23999\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'%3EНет фото%3C/text%3E%3C/svg%3E'">
+                    <img src="${cam.img}" alt="Камера ${cam.name}" loading="lazy" decoding="async">
                 </div>
                 <div class="body">
-                    <span class="badge ${cam.embed ? '' : 'no'}">${cam.embed ? 'Встроенная' : 'Внешняя'}</span>
                     <h3>${cam.name}</h3>
                     <div class="actions">
                         <button class="btn" data-id="${cam.id}">Смотреть</button>
@@ -392,15 +177,23 @@
         fallback.classList.remove('visible');
         fallbackLink.href = cam.url;
 
+        // Проверяем, телефон это или нет
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+        // Если это телефон ИЛИ камера внешняя (watcher.orionnet.ru) — открываем в новой вкладке
+        if (isMobile || !cam.embed) {
+            window.open(cam.url, '_blank');
+            return;
+        }
+
+        // Если это компьютер И камера встроенная (cam2.teleos.ru) — открываем в модалке
         player.src = cam.url;
         overlay.classList.add('open');
         document.body.classList.add('no-scroll');
 
         clearTimeout(loadTimeout);
         loadTimeout = setTimeout(() => {
-            if (!cam.embed) {
-                fallback.classList.add('visible');
-            }
+            fallback.classList.add('visible');
         }, 3000);
     }
 
@@ -434,7 +227,6 @@
     });
 
     searchInput.addEventListener('input', render);
-    filterSelect.addEventListener('change', render);
 
     render();
 </script>
