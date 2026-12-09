@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0c0c">
+    <title>Камеры Братска онлайн</title>
+    <meta name="description" content="Онлайн-камеры Братска: 14 городских камер. Смотрите с телефона.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0c0c0c;
+            --card: #161616;
+            --txt: #ffffff;
+            --muted: #9aa0a6;
+            --accent: #2f80ed;
+            --border: #2a2a2a;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--txt);
+            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: contain;
+        }
+
+        header {
+            padding: calc(24px + var(--safe-top)) 16px 16px;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 6vw, 2.5rem);
+            margin: 0 0 8px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: 0 auto;
+            max-width: 500px;
+            font-size: 0.95rem;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px auto;
+            max-width: 1400px;
+            padding: 0 16px;
+        }
+
+        .toolbar input,
+        .toolbar select {
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #111;
+            color: var(--txt);
+            font: inherit;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+            min-height: 48px;
+        }
+
+        .toolbar input:focus,
+        .toolbar select:focus { border-color: var(--accent); }
+
+        .toolbar input { flex: 1 1 100%; max-width: 100%; }
+        .toolbar select { flex: 1 1 100%; max-width: 100%; }
+
+        @media (min-width: 641px) {
+            .toolbar input { flex: 1 1 300px; max-width: 400px; }
+            .toolbar select { flex: 0 0 auto; max-width: none; }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            padding: 0 16px calc(40px + var(--safe-bottom));
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 641px) {
+            .grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; padding: 0 20px 60px; }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+        }
+
+        /* ИСПРАВЛЕНО: убрал жесткое 16/9, теперь картинка показывается целиком */
+        .card-img-wrap {
+            position: relative;
+            width: 100%;
+            background: #222;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain; 
+        }
+
+        .card .body {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin: 0;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #1f3a2a;
+            color: #7ce38b;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+        .badge.no { background: #3a2a1f; color: #e3b07c; }
+
+        .card .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .btn {
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: none;
+            background: var(--accent);
+            color: #fff;
+            font: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            flex: 1;
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+        }
+
+        .btn:active { background: #1a6bd4; transform: scale(0.98); }
+
+        #player-overlay {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: none;
+            z-index: 2000;
+            flex-direction: column;
+            padding-top: var(--safe-top);
+            padding-bottom: var(--safe-bottom);
+        }
+
+        #player-overlay.open { display: flex; }
+
+        #player-overlay .player-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: #111;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        #player-overlay .player-title {
+            font-weight: 600;
+            font-size: 1rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+            margin-right: 12px;
+        }
+
+        #player-overlay .close-btn {
+            background: #2a2a2a;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+
+        #player-overlay .close-btn:active { background: #3a3a3a; }
+
+        #player-overlay .player-body {
+            flex: 1;
+            position: relative;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #player-overlay iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #000;
+        }
+
+        #player-overlay .fallback {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            color: var(--muted);
+            gap: 16px;
+        }
+
+        #player-overlay .fallback.visible { display: flex; }
+
+        footer {
+            padding: 24px 16px calc(24px + var(--safe-bottom));
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+
+        body.no-scroll { overflow: hidden; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Камеры Братска</h1>
+    <p class="sub">14 городских камер. Нажмите «Смотреть» — откроется на весь экран.</p>
+</header>
+
+<div class="toolbar">
+    <input id="search" type="search" placeholder="Поиск по названию…" aria-label="Поиск камер" inputmode="search">
+    <select id="filter" aria-label="Фильтр по типу камер">
+        <option value="all">Все камеры (14)</option>
+        <option value="embed">Встроенные</option>
+        <option value="external">Внешние</option>
+    </select>
+</div>
+
+<main id="grid" class="grid" aria-live="polite"></main>
+
+<div id="player-overlay" role="dialog" aria-modal="true" aria-label="Просмотр камеры">
+    <div class="player-header">
+        <div class="player-title" id="player-title">Камера</div>
+        <button class="close-btn" id="close-player" aria-label="Закрыть">×</button>
+    </div>
+    <div class="player-body">
+        <iframe id="player" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="Поток с камеры"></iframe>
+        <div class="fallback" id="player-fallback">
+            <p>Камера не загрузилась в приложении. Возможно, источник запрещает встраивание.</p>
+            <a class="btn" id="fallback-link" href="#" target="_blank" rel="noopener">Открыть в браузере</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© Братск, 2026 · Камеры принадлежат их владельцам</p>
+</footer>
+
+<script>
+    // Массив камер
+    const cameras = [
+        { id: 1,  name: "Кирова-Депутатская",                          img: "img01.webp", embed: false, url: "https://watcher.orionnet.ru/watcher/client/?#/cameras/deputatskaya.-.kirova-500c8b26c5" },
+        { id: 2,  name: "Кирова-Депутатская 2",                        img: "img02.webp", embed: true,  url: "https://cam2.teleos.ru/cam15/embed.html" },
+        { id: 3,  name: "Баркова-Пихтовая",                            img: "img03.webp", embed: false, url: "https://watcher.orionnet.ru/watcher/client/?#/cameras/barkova.-.pihtovaya-1491f27a1a" },
+        { id: 4,  name: "Баркова-Янгеля",                              img: "img04.webp", embed: false, url: "https://watcher.orionnet.ru/watcher/client/?#/cameras/barkova.-.yangelya-3ede800e70" },
+        { id: 5,  name: "Байкал",                                      img: "img05.webp", embed: false, url: "https://watcher.orionnet.ru/watcher/client/?#/cameras/yangelya.-.parkovaya-420ac75abe" },
+        { id: 6,  name: "Ленина-Космонавтов",                          img: "img06.webp", embed: false, url: "https://watcher.orionnet.ru/watcher/client/?#/cameras/kosmonavtov.-.lenina-d3ef20ad3c" },
+        { id: 7,  name: "Южная-Мира",                                  img: "img07.webp", embed: false, url: "https://watcher.orionnet.ru/watcher/client/?#/cameras/yuzhnaya.-.mira-d7ba1eafcf" },
+        { id: 8,  name: "Гагарина-Комсомольская",                      img: "img08.webp", embed: false, url: "https://watcher.orionnet.ru/watcher/client/?#/cameras/komsomolskaya.-.gagarina-597d745268" },
+        { id: 9,  name: "Гиндина-Пирогова",                            img: "img09.webp", embed: true,  url: "https://cam2.teleos.ru/ener/embed.html" },
+        { id: 10, name: "Наймушина, дом №54",                          img: "img10.webp", embed: true,  url: "https://cam2.teleos.ru/naimushina-54/embed.html" },
+        { id: 11, name: "Гагарина — Мира — Старая Падунская трасса",   img: "img11.webp", embed: false, url: "https://watcher.orionnet.ru/watcher/client/?#/cameras/gagarina.-.mira.-.staraya.padunskaya.trassa-3afcfc38fe" },
+        { id: 12, name: "Мира-Подбельского",                           img: "img12.webp", embed: false, url: "https://watcher.orionnet.ru/watcher/client/?#/cameras/mira.-.podbelskogo-d3bad5d04f" },
+        { id: 13, name: "Комсомольская и Подбельского",                img: "img13.webp", embed: false, url: "https://watcher.orionnet.ru/watcher/client/?#/cameras/komsomolskaya.-.podbelskogo.-.yangelya-eb9f939f70" },
+        { id: 14, name: "Ленина и Южная",                              img: "img14.webp", embed: false, url: "https://watcher.orionnet.ru/watcher/client/?#/cameras/lenina.-.yuzhnaya-67b3d34f77" }
+    ];
+
+    const grid = document.getElementById('grid');
+    const overlay = document.getElementById('player-overlay');
+    const player = document.getElementById('player');
+    const playerTitle = document.getElementById('player-title');
+    const fallback = document.getElementById('player-fallback');
+    const fallbackLink = document.getElementById('fallback-link');
+    const closeBtn = document.getElementById('close-player');
+    const searchInput = document.getElementById('search');
+    const filterSelect = document.getElementById('filter');
+
+    let loadTimeout = null;
+
+    function render() {
+        const query = searchInput.value.trim().toLowerCase();
+        const filter = filterSelect.value;
+
+        const filtered = cameras.filter(cam => {
+            const matchesQuery = cam.name.toLowerCase().includes(query);
+            const matchesFilter = filter === 'all' || (filter === 'embed' ? cam.embed : !cam.embed);
+            return matchesQuery && matchesFilter;
+        });
+
+        grid.innerHTML = '';
+
+        if (filtered.length === 0) {
+            grid.innerHTML = '<p style="text-align:center; color:var(--muted); grid-column: 1/-1; padding: 40px 16px;">Ничего не найдено.</p>';
+            return;
+        }
+
+        filtered.forEach(cam => {
+            const card = document.createElement('article');
+            card.className = 'card';
+            
+            // ТЕПЕРЬ ПРОСТО IMG БЕЗ <picture> И БЕЗ .JPG FALLBACK
+            card.innerHTML = `
+                <div class="card-img-wrap">
+                    <img src="${cam.img}" alt="Камера ${cam.name}" loading="lazy" onerror="this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'%3E%3Crect width=\'100%\' height=\'100%\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'%23999\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'%3EНет фото%3C/text%3E%3C/svg%3E'">
+                </div>
+                <div class="body">
+                    <span class="badge ${cam.embed ? '' : 'no'}">${cam.embed ? 'Встроенная' : 'Внешняя'}</span>
+                    <h3>${cam.name}</h3>
+                    <div class="actions">
+                        <button class="btn" data-id="${cam.id}">Смотреть</button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function openCamera(cam) {
+        playerTitle.textContent = cam.name;
+        fallback.classList.remove('visible');
+        fallbackLink.href = cam.url;
+
+        player.src = cam.url;
+        overlay.classList.add('open');
+        document.body.classList.add('no-scroll');
+
+        clearTimeout(loadTimeout);
+        loadTimeout = setTimeout(() => {
+            if (!cam.embed) {
+                fallback.classList.add('visible');
+            }
+        }, 3000);
+    }
+
+    function closePlayer() {
+        overlay.classList.remove('open');
+        player.src = 'about:blank';
+        document.body.classList.remove('no-scroll');
+        clearTimeout(loadTimeout);
+        fallback.classList.remove('visible');
+    }
+
+    player.addEventListener('load', () => {
+        clearTimeout(loadTimeout);
+    });
+
+    grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-id]');
+        if (!btn) return;
+        const cam = cameras.find(c => c.id === Number(btn.dataset.id));
+        if (cam) openCamera(cam);
+    });
+
+    closeBtn.addEventListener('click', closePlayer);
+
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closePlayer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) closePlayer();
+    });
+
+    searchInput.addEventListener('input', render);
+    filterSelect.addEventListener('change', render);
+
+    render();
+</script>
+
+</body>
+</html>
